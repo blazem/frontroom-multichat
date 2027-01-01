@@ -18,6 +18,7 @@ struct Chat: QWidget {
  QComboBox *senderBox=new QComboBox;
  QPushButton *reply=new QPushButton,*resume=new QPushButton("Jump to live");
  QLabel *status[2]={new QLabel,new QLabel},*notice=new QLabel;
+ QCheckBox *badges=new QCheckBox("Show badges");
  QCheckBox *show[2]={new QCheckBox("Twitch"),new QCheckBox("Instagram")};
  QSpinBox *size=new QSpinBox,*limit=new QSpinBox;
  QList<QJsonObject> rows;
@@ -36,6 +37,9 @@ struct Chat: QWidget {
    show[i]->setChecked(prefs.value(show[i]->text(),true).toBool());
    connect(show[i],&QCheckBox::toggled,this,[this,i](bool v){prefs.setValue(show[i]->text(),v);rebuild();});
   }
+  form->addRow(badges);
+  badges->setChecked(prefs.value("showBadges",true).toBool());
+  connect(badges,&QCheckBox::toggled,this,[this](bool on){prefs.setValue("showBadges",on);rebuild();});
   auto settings=new QToolButton;settings->setText("Settings");settings->setCheckable(true);
   bar->addStretch();bar->addWidget(settings);root->addWidget(config);config->hide();
   connect(settings,&QToolButton::toggled,config,&QWidget::setVisible);
@@ -178,7 +182,7 @@ struct Chat: QWidget {
   auto icon=base;icon.setForeground(QColor(ig?"#e1306c":"#9146ff"));icon.setFontWeight(QFont::Bold);
   c.insertText(ig?"◎ IG ":"◩ TW ",icon);
   c.insertText(QDateTime::fromMSecsSinceEpoch(m["time"].toInteger()).toString("HH:mm "),base);
-  for(auto b:m["badges"].toArray())if(!b.toString().isEmpty())c.insertText("["+b.toString()+"] ",base);
+  if(badges->isChecked())for(auto b:m["badges"].toArray())if(!b.toString().isEmpty())c.insertText("["+b.toString()+"] ",base);
   auto name=base;name.setFontWeight(QFont::Bold);
   QColor color(m["color"].toString());if(!color.isValid())color=icon.foreground().color();
   bool dark=feed->palette().base().color().lightness()<128;
