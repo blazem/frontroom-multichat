@@ -14,7 +14,7 @@ Native Qt dock for OBS Studio 33.0.3 x64 on Windows. Uses existing Firebot 5.67 
 
 Select Streamer or Bot, type a Twitch message and press Enter. Click a Twitch username to target a reply. Click the reply banner to cancel. Instagram is receive-only. Slash commands are disabled. Normal Firebot command handling stays with Firebot.
 
-Scroll up to pause following, then choose Jump to live. Settings controls visible platforms, font size (0 uses the OBS font) and history (25–2000 messages, default 250). Settings are per Windows user. History is in memory. The adapter keeps 50 recent Twitch messages for reconnects. Badges are text labels. Supported Firebot emote parts include Twitch, BTTV, FFZ and 7TV. Images use a static frame. Missing or unsupported images stay readable as text.
+Scroll up to pause following, then choose Jump to live. Settings controls visible platforms, font size (0 uses the OBS font) and history (25–2000 messages, default 250). Settings are per Windows user. History is in memory. The adapter keeps 50 recent Twitch messages for reconnects. To hide bracketed Twitch roles such as [broadcaster], [subscriber] and [twitch-dj], clear **Settings ? Show badges**. The change applies immediately to existing and incoming messages and persists across restarts. Badges are visible by default. Supported Firebot emote parts include Twitch, BTTV, FFZ and 7TV. Images use a static frame. Missing or unsupported images stay readable as text.
 
 ## Connectivity and privacy
 
